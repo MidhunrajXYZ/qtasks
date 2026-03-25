@@ -1,0 +1,284 @@
+.time-part#seconds-part span {
+    color: #ff4d4d;
+    /* subtle reddish, adjust as needed */
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(255, 77, 77, 0.15);
+}
+/* Corner buttons for cycling gradient and quote */
+.corner-buttons {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    z-index: 10;
+}
+
+.corner-buttons button {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.corner-buttons button:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.08);
+}
+
+.ticktock-label {
+    font-size: 1.2rem;
+    opacity: 0.95;
+    text-shadow: 1px 1px 2px rgba(255, 77, 77, 0.15);
+    color: #ff4d4d;
+    text-align: left;
+    font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.time-widget {
+    text-align: left;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Gradient backgrounds - randomly selected */
+body.gradient-1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body.gradient-2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+body.gradient-3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+body.gradient-4 {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+body.gradient-5 {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+body.gradient-6 {
+    background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+}
+
+body.gradient-7 {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+body.gradient-8 {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+}
+
+body.gradient-9 {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+body.gradient-10 {
+    background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%);
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+
+.quote-section {
+    max-width: 800px;
+    padding: 60px 40px;
+    margin-bottom: 40px;
+}
+
+.quote-text {
+    font-size: 3.5rem;
+    color: white;
+    font-weight: 300;
+    line-height: 1.4;
+    margin: 20px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.quote-text.editing {
+    background: rgba(255,255,255,0.15);
+    outline: 2px solid #fff;
+    color: #222;
+    text-shadow: none;
+}
+
+.time-widget {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    text-align: right;
+    color: white;
+}
+
+.time {
+    font-size: 3.5rem;
+    font-weight: 300;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    letter-spacing: 2px;
+}
+
+.date {
+    font-size: 1.2rem;
+    margin-top: 10px;
+    opacity: 0.9;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Fade in animation for quotes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+
+.quote-text,
+.quote-author,
+
+.time span {
+    display: inline-block;
+    min-width: 2ch;
+    position: relative;
+    vertical-align: middle;
+    transition: none;
+    overflow: hidden;
+}
+
+.time-part {
+    display: inline-block;
+    min-width: 2ch;
+    position: relative;
+    height: 1em;
+    line-height: 1em;
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+
+.slide-up-seconds {
+    animation: slideUp 0.4s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.slide-up-minutes {
+    animation: slideUp 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.slide-up-hours {
+    animation: slideUp 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+@keyframes slideUp {
+    0% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .quote-text {
+        font-size: 2.5rem;
+    }
+
+    .quote-author {
+        font-size: 1.1rem;
+    }
+
+    .quote-mark {
+        font-size: 60px;
+    }
+
+    .time {
+        font-size: 2.5rem;
+    }
+
+    .date {
+        font-size: 1rem;
+    }
+
+    .time-widget {
+        top: 20px;
+        right: 20px;
+    }
+
+    .quote-section {
+        padding: 40px 20px;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .quote-text {
+        font-size: 1.8rem;
+    }
+
+    .quote-author {
+        font-size: 0.95rem;
+    }
+
+    .quote-mark {
+        font-size: 40px;
+    }
+
+    .time {
+        font-size: 2rem;
+    }
+
+    .new-quote-btn {
+        padding: 10px 30px;
+        font-size: 0.9rem;
+    }
+}
