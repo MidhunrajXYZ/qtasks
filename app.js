@@ -77,8 +77,15 @@ function enableQuoteEditing() {
 
   quoteTextEl.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
-      e.preventDefault();
-      quoteTextEl.blur();
+      if (e.shiftKey) {
+        // Shift+Enter: insert newline
+        e.preventDefault();
+        document.execCommand('insertLineBreak');
+      } else {
+        // Enter: save quote
+        e.preventDefault();
+        quoteTextEl.blur();
+      }
     }
   });
 }

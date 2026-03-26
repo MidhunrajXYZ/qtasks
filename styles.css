@@ -1,8 +1,61 @@
-.time-part#seconds-part span {
-    color: #ff4d4d;
-    /* subtle reddish, adjust as needed */
-    font-weight: 500;
-    text-shadow: 1px 1px 2px rgba(255, 77, 77, 0.15);
+/* Main grid: flexible columns with auto-sizing for clock */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5vw;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    z-index: 1;
+    padding: 2vw;
+}
+
+.main-col {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 1.5vh;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.quote-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: auto;
+    width: 100%;
+    /* padding: 1.5vw; */
+    overflow: hidden;
+    margin: 0;
+}
+
+.todo-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: 100%;
+    width: 100%;
+    padding: 1.5vw;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+.side-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: fit-content;
+    width: auto;
+    padding: 0;
+    overflow: visible;
+}
+
+.todo-section {
+    width: 100%;
+    height: 100%;
 }
 /* Corner buttons for cycling gradient and quote */
 .corner-buttons {
@@ -42,21 +95,18 @@
     opacity: 0.95;
     text-shadow: 1px 1px 2px rgba(255, 77, 77, 0.15);
     color: #ff4d4d;
-    text-align: left;
     font-family: 'Fira Mono', 'Consolas', 'Menlo', monospace;
     font-weight: 600;
     letter-spacing: 0.5px;
 }
 
-.time-widget {
-    text-align: left;
-}
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html,
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     overflow: hidden;
@@ -105,36 +155,62 @@ body.gradient-10 {
     background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%);
 }
 
-.container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    width: 100vw;
-    text-align: center;
-    position: relative;
-    z-index: 1;
-}
-
-
 .quote-section {
-    max-width: 800px;
-    padding: 60px 40px;
-    margin-bottom: 40px;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    padding: 1vw;
+    margin: 0;
+    text-align: center;
+    z-index: 5;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
 }
 
 .quote-text {
-    font-size: 3.5rem;
+    font-size: 2.5rem;
     color: white;
+    padding-left: 37px;
+    padding-right: 37px;
+    padding-top: 15px;
+    padding-bottom: 15px;
     font-weight: 300;
-    line-height: 1.4;
-    margin: 20px 0;
+    line-height: 1.3;
+    margin: 0;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
     letter-spacing: 0.5px;
     cursor: pointer;
     border-radius: 10px;
     transition: background 0.2s;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    position: relative;
+    z-index: 1;
+}
+
+.quote-text::before {
+    content: '❝';
+    position: absolute;
+    top: 0em;
+    left: 0;
+    font-size: 4rem;
+    color: rgba(255, 255, 255, 0.3);
+    line-height: 1;
+    z-index: 0;
+}
+
+.quote-text::after {
+    content: '❞';
+    position: absolute;
+    bottom: -0.4em;
+    right: 0;
+    font-size: 4rem;
+    color: rgba(255, 255, 255, 0.3);
+    line-height: 1;
+    z-index: 0;
 }
 
 .quote-text.editing {
@@ -145,18 +221,25 @@ body.gradient-10 {
 }
 
 .time-widget {
-    position: absolute;
-    top: 40px;
-    right: 40px;
+    width: 100%;
+    height: auto;
     text-align: right;
     color: white;
+    padding: 1vw;
+    background: rgba(255, 100, 100, 0.06);
+    border-radius: 8px;
+    border: 2px solid rgba(255, 100, 100, 0.2);
+
 }
 
 .time {
-    font-size: 3.5rem;
+    font-size: 2.5rem;
     font-weight: 300;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
     letter-spacing: 2px;
+    white-space: nowrap;
+    display: inline-block;
+    width: fit-content;
 }
 
 .date {
@@ -177,8 +260,6 @@ body.gradient-10 {
         transform: scale(1);
     }
 }
-
-
 
 .quote-text,
 .quote-author,
@@ -202,6 +283,12 @@ body.gradient-10 {
     overflow: hidden;
 }
 
+.time-part#seconds-part span {
+    color: #ff4d4d;
+    /* subtle reddish, adjust as needed */
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(255, 77, 77, 0.15);
+}
 
 .slide-up-seconds {
     animation: slideUp 0.4s cubic-bezier(0.4, 0.2, 0.2, 1);
@@ -227,58 +314,18 @@ body.gradient-10 {
     }
 }
 
-/* Responsive design */
+/* Responsive design - Stack on smaller screens */
 @media (max-width: 768px) {
-    .quote-text {
-        font-size: 2.5rem;
+    .main-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 1.5vw;
+        padding: 1.5vw;
     }
 
-    .quote-author {
-        font-size: 1.1rem;
-    }
-
-    .quote-mark {
-        font-size: 60px;
-    }
-
-    .time {
-        font-size: 2.5rem;
-    }
-
-    .date {
-        font-size: 1rem;
-    }
-
-    .time-widget {
-        top: 20px;
-        right: 20px;
-    }
-
-    .quote-section {
-        padding: 40px 20px;
-        margin-bottom: 20px;
-    }
-}
-
-@media (max-width: 480px) {
-    .quote-text {
-        font-size: 1.8rem;
-    }
-
-    .quote-author {
-        font-size: 0.95rem;
-    }
-
-    .quote-mark {
-        font-size: 40px;
-    }
-
-    .time {
-        font-size: 2rem;
-    }
-
-    .new-quote-btn {
-        padding: 10px 30px;
-        font-size: 0.9rem;
+    .side-col {
+        order: -1;
+        height: auto;
+        width: 100%;
     }
 }

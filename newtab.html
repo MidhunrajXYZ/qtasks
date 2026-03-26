@@ -7,18 +7,29 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <div class="quote-section">
-            <p class="quote-text editable" id="quoteText">click to change quote</p>
-        </div>
-        <div class="time-widget">
-            <div class="ticktock-label">Every seconds count</div>
-            <div class="time" id="timeDisplay">
-                <span class="time-part" id="hours-part"><span id="hours">12</span>
-                </span>:<span class="time-part" id="minutes-part"><span id="minutes">00</span>
-                </span>:<span class="time-part" id="seconds-part"><span id="seconds">00</span></span>
+    <div class="main-grid">
+        <div class="main-col">
+            <div class="quote-row">
+                <div class="quote-section">
+                    <p class="quote-text editable" id="quoteText">click to change quote</p>
+                </div>
             </div>
-            <div class="date" id="dateDisplay">Monday, January 1</div>
+            <div class="todo-row">
+                <div class="todo-section">
+                    <!-- TODO: Add todo list UI here -->
+                </div>
+            </div>
+        </div>
+        <div class="side-col">
+            <div class="time-widget">
+                <div class="ticktock-label">Every seconds count</div>
+                <div class="time" id="timeDisplay">
+                    <span class="time-part" id="hours-part"><span id="hours">12</span>
+                    </span>:<span class="time-part" id="minutes-part"><span id="minutes">00</span>
+                    </span>:<span class="time-part" id="seconds-part"><span id="seconds">00</span></span>
+                </div>
+                <div class="date" id="dateDisplay">Monday, January 1</div>
+            </div>
         </div>
         <div class="corner-buttons">
             <button id="cycleGradientBtn" title="Change background" aria-label="Change background">🖌</button>
